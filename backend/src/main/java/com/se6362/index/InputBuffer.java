@@ -1,3 +1,11 @@
+/*
+    SE 6362.001
+    Course Project: Cyberminer Search Engine
+    Team Members: Jonathan Loper (Leader), Kalani Kawaguchi, Zhi Li, Mitchell Vu
+    File Name: InputBuffer.java
+    Description: Module to read Json file containing web data and store data in tempoary buffer
+ */
+
 package com.se6362.index;
 
 import java.io.IOException;
@@ -16,8 +24,13 @@ public class InputBuffer implements AutoCloseable
     private final Thread readerThread;
     private volatile IOException readException = null;
 
+    // Upon instantiation, an InputBuffer object imediatelly beings reading the file
+    // incrementally
+    // and pushing data to the buffer.
     public InputBuffer(JsonParser parser, int consumerCount) throws IOException
     {
+        // reading the web data is done on a seperate thread from the rest of the
+        // application
         readerThread = new Thread(() ->
         {
             try
@@ -58,6 +71,7 @@ public class InputBuffer implements AutoCloseable
         readerThread.start();
     }
 
+    // returns a batch of data extracted from the buffer
     public PageList getNextBatch(int batchSize) throws IOException
     {
         PageList pages = new PageList();
@@ -90,6 +104,7 @@ public class InputBuffer implements AutoCloseable
         return pages;
     }
 
+    // closes the buffer so that the reader thread halts
     @Override
     public void close() throws IOException
     {

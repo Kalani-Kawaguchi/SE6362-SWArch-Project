@@ -1,3 +1,11 @@
+/*
+    SE 6362.001
+    Course Project: Cyberminer Search Engine
+    Team Members: Jonathan Loper (Leader), Kalani Kawaguchi, Zhi Li, Mitchell Vu
+    File Name: SearchInterface.jsx
+    Description: React component containing the user interface for searching
+ */
+
 import { useState, useEffect, useMemo, useRef, useId } from "react";
 import "../styles/styles.css";
 
@@ -10,7 +18,7 @@ const MAX_QUERY_LENGTH = 500;
 const RESULTS_PER_PAGE_OPTIONS = [5, 10, 20, 50, 100];
 
 
-
+//determines the start and end positions of the word or term surrounding the caret (cursor) in a text string.
 function getSuggestionRange(text, caret) {
     let start = caret;
     let end = caret;
@@ -26,7 +34,7 @@ function getSuggestionRange(text, caret) {
     return { start, end, term: text.slice(start, end) };
 }
 
-
+// Manages the search interface and its associated state.
 export default function SearchInterface({
     ResultComponent,
     getResultProps,
@@ -61,6 +69,7 @@ export default function SearchInterface({
     const suggestionRange = getSuggestionRange(text, caret);
     const suggestionTerm = suggestionRange.term;
 
+    // Fetches autocomplete suggestions when the search term changes.
     useEffect(() => {
         setActiveSuggestion(-1);
         setSuggestionResponse({
@@ -133,6 +142,7 @@ export default function SearchInterface({
     const showSuggestions =
         suggestionsOpen && !isSearching && suggestions.length > 0;
 
+    // Replaces the current search term with the selected suggestion.
     const chooseSuggestion = (word) => {
         const { start, end } = suggestionRange;
         const nextCaret = start + word.length;
@@ -148,6 +158,7 @@ export default function SearchInterface({
         });
     };
 
+    // Handles keyboard navigation and selection of search suggestions.
     const handleSuggestionKeys = (event) => {
         if (event.nativeEvent.isComposing) {
             return;
@@ -186,6 +197,7 @@ export default function SearchInterface({
         }
     };
 
+    // Validates the query and retrieves matching search results.
     const getSearchResults = async (event) => {
         event?.preventDefault();
 
@@ -272,11 +284,13 @@ export default function SearchInterface({
     const startIndex = (page - 1) * resultsPerPage;
     const pageResults = results.slice(startIndex, startIndex + resultsPerPage);
 
+    // Updates the current page and scrolls to the top.
     const goToPage = (newPage) => {
         setCurrentPage(newPage);
         window.scrollTo({ top: 0, behavior: "smooth" });
     };
 
+    // Refreshes search results when the refresh trigger changes.
     useEffect(() => {
         if (refreshTrigger > 0) {
             getSearchResults();

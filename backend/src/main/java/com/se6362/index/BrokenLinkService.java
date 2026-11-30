@@ -1,3 +1,11 @@
+/*
+    SE 6362.001
+    Course Project: Cyberminer Search Engine
+    Team Members: Jonathan Loper (Leader), Kalani Kawaguchi, Zhi Li, Mitchell Vu
+    File Name: BrokenLinkService.java
+    Description: Provides a service which locates all out-of-date webpages in a database
+ */
+
 package com.se6362.index;
 
 import java.io.IOException;
@@ -36,6 +44,7 @@ public class BrokenLinkService
             .followRedirects(HttpClient.Redirect.NEVER)
             .build();
 
+    // returns a list of all URLs along with their broken link status
     public List<LinkResult> scanUrls(List<String> urls) throws InterruptedException
     {
         if (urls.isEmpty())
@@ -93,6 +102,7 @@ public class BrokenLinkService
         }
     }
 
+    // checks if a URL is out of date or not
     private StatusOutcome checkUrl(String rawUrl) throws InterruptedException
     {
         try
@@ -104,7 +114,7 @@ public class BrokenLinkService
                 return new StatusOutcome("UNKNOWN", "Unsupported or non-public URL");
             }
 
-            // 4. Try lightweight HEAD first; only fall back to GET if HEAD is unsupported
+            // Try lightweight HEAD first; only fall back to GET if HEAD is unsupported
             int status = sendProbe(uri, "HEAD");
             if (status == 405 || status == 501)
             {
@@ -128,6 +138,7 @@ public class BrokenLinkService
         }
     }
 
+    // sends a request to a website to probe it and returns its status code
     private int sendProbe(URI uri, String method) throws IOException, InterruptedException
     {
         HttpRequest request = HttpRequest.newBuilder(uri)
@@ -143,6 +154,7 @@ public class BrokenLinkService
         return response.statusCode();
     }
 
+    // returns two if a URL is a public web address
     private boolean isPublicWebAddress(URI uri) throws IOException
     {
         if (!"http".equalsIgnoreCase(uri.getScheme()) && !"https".equalsIgnoreCase(uri.getScheme()))
@@ -173,6 +185,7 @@ public class BrokenLinkService
         return isPublic;
     }
 
+    // returns true if webpage host is valid
     private boolean resolveAndValidateHost(String host) throws IOException
     {
         for (InetAddress address : InetAddress.getAllByName(host))

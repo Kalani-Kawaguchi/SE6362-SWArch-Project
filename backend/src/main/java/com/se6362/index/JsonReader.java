@@ -1,3 +1,11 @@
+/*
+    SE 6362.001
+    Course Project: Cyberminer Search Engine
+    Team Members: Jonathan Loper (Leader), Kalani Kawaguchi, Zhi Li, Mitchell Vu
+    File Name: JsonReader.java
+    Description: Module to read stream of Json data from a Json array
+ */
+
 package com.se6362.index;
 
 import java.io.IOException;
@@ -27,6 +35,7 @@ public class JsonReader
         }
     }
 
+    // returns true if the Json array has a next element
     public boolean hasNext() throws IOException
     {
         if (nextElement == null && !arrayIsFinished)
@@ -50,6 +59,8 @@ public class JsonReader
         return nextElement != null;
     }
 
+    // returns a WebPage object containing the data stored in the next Json array
+    // element
     public WebPage readNext() throws IOException
     {
         if (!hasNext())
@@ -63,6 +74,7 @@ public class JsonReader
         return parseJson(element);
     }
 
+    // parses a Json Node into a WebPage object
     public static WebPage parseJson(JsonNode element) throws IOException
     {
         if (!element.isObject())

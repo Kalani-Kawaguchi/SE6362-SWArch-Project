@@ -1,9 +1,11 @@
 /*
     SE 6362.001
-    Course Project: KWIC Index System
+    Course Project: Cyberminer Search Engine
+    Team Members: Jonathan Loper (Leader), Kalani Kawaguchi, Zhi Li, Mitchell Vu
     File Name: ModifiableSearchResult.jsx
-    Description: Search result component with webpage modification controls.
-*/
+    Description: Extension of search result React component that contains
+                    form fields for sponsoring and deleting webpages.
+ */
 
 import { useState } from "react";
 import SearchResult from "../../shared/SearchResult.jsx";
@@ -20,11 +22,14 @@ export default function ModifiableSearchResult({
     onSponsorChange,
     onSponsorshipLevelChange
 }) {
+
+
     const handleDeleteChange = (event) => {
         const checked = event.target.checked;
 
         onDeleteChange(checked);
 
+        // removes sponsorships when delete is checked
         if (checked) {
             onSponsorChange(false);
             onSponsorshipLevelChange(0);

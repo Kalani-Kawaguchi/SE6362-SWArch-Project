@@ -1,3 +1,12 @@
+/*
+    SE 6362.001
+    Course Project: Cyberminer Search Engine
+    Team Members: Jonathan Loper (Leader), Kalani Kawaguchi, Zhi Li, Mitchell Vu
+    File Name: SearchSqlGenerator.java
+    Description: implementation of query visitor which visits each
+                query node in a query tree in order to generate SQL for the query
+ */
+
 package com.se6362.search;
 
 import java.util.ArrayList;
@@ -12,16 +21,20 @@ public class SearchSqlGenerator implements QueryVisitor
         this.isCaseSensitive = isCaseSensitive;
     }
 
+    // returns the list of keywords that must be inserted into the prepared SQL
+    // statement
     public ArrayList<String> getKeywords()
     {
         return keywords;
     }
 
+    // returns a prepared SQL statement with '?' in place of the keywords
     public String getSearchSQL(QueryNode root)
     {
         return getSearchSQL(root, null);
     }
 
+    // returns a prepared SQL statement with an ORDER BY clause for sorting
     public String getSearchSQL(QueryNode root, PageRankStrategy sortStrategy)
     {
         keywords.clear();
@@ -34,6 +47,7 @@ public class SearchSqlGenerator implements QueryVisitor
                 orderBy + ";";
     }
 
+    // returns an SQL fragment for a specific keyword in the search query tree
     @Override
     public String visitKeyword(KeywordNode node)
     {
@@ -50,12 +64,15 @@ public class SearchSqlGenerator implements QueryVisitor
                 ")";
     }
 
+    // returns an SQL fragment for a binary node, which represents an expression
+    // containing an AND or OR operator
     @Override
     public String visitBinary(BinaryNode node)
     {
         return "(" + node.left().accept(this) + " " + node.operator() + " " + node.right().accept(this) + ")";
     }
 
+    // returns an SQL fragment for a NOT node
     @Override
     public String visitNot(NotNode node)
     {

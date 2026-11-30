@@ -1,3 +1,12 @@
+/*
+    SE 6362.001
+    Course Project: Cyberminer Search Engine
+    Team Members: Jonathan Loper (Leader), Kalani Kawaguchi, Zhi Li, Mitchell Vu
+    File Name: AdminView.jsx
+    Description: React component which displays a search interface with admin privileges
+                including sponsoring webpages, and deleting webpages
+
+ */
 
 import { useState } from "react";
 import SearchInterface from "../../shared/SearchInterface.jsx";
@@ -27,6 +36,7 @@ function createInitialSettings(results) {
     );
 }
 
+// check if settings have been changed
 function haveSettingsChanged(current, original) {
     const urls = Object.keys(original);
 
@@ -45,12 +55,13 @@ function haveSettingsChanged(current, original) {
 
 export default function Admin() {
     const [originalSettings, setOriginalSettings] = useState({});
-    const [settings, setSettings] = useState({});
+    const [settings, setSettings] = useState({}); // settings refers a webpages sponsorship and deletion status
     const [searchResults, setSearchResults] = useState([]);
     const [refreshTrigger, setRefreshTrigger] = useState(0);
 
     const hasChanges = haveSettingsChanged(settings, originalSettings);
 
+    // use search results to correctly display settings associated with each search result component
     const handleResultsLoaded = (results) => {
         const initialSettings = createInitialSettings(results);
 
@@ -59,16 +70,19 @@ export default function Admin() {
         setSettings(initialSettings);
     };
 
+    // when search is started, erase all previous settings
     const handleSearchStarted = () => {
         setSearchResults([]);
         setOriginalSettings({});
         setSettings({});
     };
 
+    // if search is canceled, revert to original settings
     const handleCancel = () => {
         setSettings({ ...originalSettings });
     };
 
+    //update settings according to user interaction
     const updateSetting = (url, setting, value) => {
         setSettings((previousSettings) => ({
             ...previousSettings,
@@ -79,6 +93,7 @@ export default function Admin() {
         }));
     };
 
+    // make any setting changes permanent in the backend database
     const handleSave = async () => {
         const deletionPayload = searchResults
             .filter((result) => settings[result.url]?.isDelete)
@@ -148,6 +163,8 @@ export default function Admin() {
         }
     };
 
+    // takes a search result and determines which props should be
+    // passed to its corresponding ModifiableSearchResult component.
     const getResultProps = (result) => {
         const resultSettings = settings[result.url] ?? {
             isDelete: false,

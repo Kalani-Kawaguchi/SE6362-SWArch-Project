@@ -1,4 +1,12 @@
 
+/*
+    SE 6362.001
+    Course Project: Cyberminer Search Engine
+    Team Members: Jonathan Loper (Leader), Kalani Kawaguchi, Zhi Li, Mitchell Vu
+    File Name: BrokenLinkCleanup.jsx
+    Description: React component with options to find all broken links and delete them
+ */
+
 import { useState } from "react";
 
 export default function BrokenLinkCleanup({
@@ -15,6 +23,7 @@ export default function BrokenLinkCleanup({
 
     const unknown = (results ?? []).filter((result) => result.status === "UNKNOWN");
 
+    // scans database for broken links
     const scan = async () => {
         setBusy(true);
         setError("");
@@ -51,6 +60,7 @@ export default function BrokenLinkCleanup({
         }
     };
 
+    // deletes all broken lines found during scan
     const deleteBroken = async () => {
         if (!window.confirm(
             `Delete all ${broken.length} broken links? This cannot be undone.`

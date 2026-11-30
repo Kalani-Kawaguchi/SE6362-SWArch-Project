@@ -1,9 +1,9 @@
 /*
     SE 6362.001
-    Course Project: KWIC Index System
-    Team Members: Jonathan Loper, Kalani Kawaguchi, Zhi Li, Mitchell Vu
-    File Name: MergedLines.java
-    Description: Module to merge lines from two alphabetized LineLists into one LineList
+    Course Project: Cyberminer Search Engine
+    Team Members: Jonathan Loper (Leader), Kalani Kawaguchi, Zhi Li, Mitchell Vu
+    File Name: Merger.java
+    Description: KWIC processing step to merge two alphabetically sorted page lists into a single list
  */
 
 package com.se6362.index;
@@ -21,7 +21,7 @@ public class Merger implements KwicProcessingStep
         this.rightInput = rightInput;
     }
 
-    // Merges Lines from oldList and newList into single list
+    // merges Lines from oldList and newList into single list
     @Override
     public PageList getOutput()
     {

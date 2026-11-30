@@ -1,3 +1,13 @@
+/*
+    SE 6362.001
+    Course Project: Cyberminer Search Engine
+    Team Members: Jonathan Loper (Leader), Kalani Kawaguchi, Zhi Li, Mitchell Vu
+    File Name: KwicIndexBuilder.java
+    Description: Accepts an input stream containing a set of filter characters and a list of webpages
+                and builds a KWIC index over the given webpages,
+                filtering out all symbols that are in the set of filter characters.
+ */
+
 package com.se6362.index;
 
 import com.fasterxml.jackson.core.JsonFactory;
@@ -23,11 +33,13 @@ public class KwicIndexBuilder
     private Set<Character> filteredSymbols = new HashSet<>();
     private boolean filteredSymbolsConfigured = false;
 
+    // returns all KWIC index entries as a list of WebPage objects
     public PageList getKwicIndex()
     {
         return KwicIndex;
     }
 
+    // returns the original webpage data retrived from the input stream
     public PageList getInputWebpages()
     {
         return inputWebpages;
@@ -88,6 +100,7 @@ public class KwicIndexBuilder
         }
     }
 
+    // reads and records filter symbols from input stream
     private void readFilteredSymbols(JsonParser parser, JsonToken token) throws IOException
     {
         filteredSymbols.clear();
@@ -122,7 +135,8 @@ public class KwicIndexBuilder
         }
     }
 
-    // Adds all Unicode punctuation and symbol characters to the filter.
+    // Adds all Unicode punctuation and special symbol characters to the filter.
+    // This operation is performed only when no filter characters are provided
     private void setDefaultFilteredSymbols()
     {
         filteredSymbols.clear();
@@ -150,7 +164,7 @@ public class KwicIndexBuilder
 
     }
 
-    // Runs concurrent processing on the webpage JSON array.
+    // runs concurrent processing of the web data portion of the input stream.
     private void processWebData(JsonParser parser) throws IOException
     {
         int consumerThreadCount = Runtime.getRuntime().availableProcessors();
@@ -210,6 +224,8 @@ public class KwicIndexBuilder
         }
     }
 
+    // processes a batch of webpages recieved as input from the input buffer by
+    // running them through all the KWIC processing steps
     private void processBatch(PageList inputPages)
     {
         updateInput(inputPages);
@@ -233,12 +249,15 @@ public class KwicIndexBuilder
         updateOutput(alphabetizedPages);
     }
 
+    // thread safe method to update the current KWIC index with new pages
     private synchronized void updateOutput(PageList newOutput)
     {
         KwicProcessingStep merger = new Merger(KwicIndex, newOutput);
         this.KwicIndex = merger.getOutput();
     }
 
+    // thread safe method to update the current list of webpages with new input from
+    // the input buffer
     private synchronized void updateInput(PageList newInput)
     {
         inputWebpages.append(newInput);

@@ -1,3 +1,11 @@
+/*
+    SE 6362.001
+    Course Project: Cyberminer Search Engine
+    Team Members: Jonathan Loper (Leader), Kalani Kawaguchi, Zhi Li, Mitchell Vu
+    File Name: JsonFileForm.jsx
+    Description: React component containing a form for sumbitting json files
+ */
+
 
 import React, { useState } from "react";
 import "../../styles/AddWebPages.css";

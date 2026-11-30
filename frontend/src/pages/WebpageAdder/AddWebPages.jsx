@@ -1,3 +1,11 @@
+/*
+    SE 6362.001
+    Course Project: Cyberminer Search Engine
+    Team Members: Jonathan Loper (Leader), Kalani Kawaguchi, Zhi Li, Mitchell Vu
+    File Name: AddWebPages.jsx
+    Description: React component which allows administrators to add new
+                webpages to the KWIC index either from keyboard input or file submission
+ */
 
 import React, { useState } from "react";
 import JsonFileForm from "./JsonFileForm";
@@ -42,6 +50,7 @@ function AddWebPages({ onSuccess }) {
         setSuccess("");
     }
 
+    // check that webpage data has valid format
     function validatePage(page) {
         if (
             !page ||
@@ -65,6 +74,7 @@ function AddWebPages({ onSuccess }) {
         }
     }
 
+    // build json payload from user-entered webpages and filtered symbols
     function buildPayload(pages) {
         const payload = {};
         // always filter parentheses since they have special meaning in a search query
@@ -84,6 +94,7 @@ function AddWebPages({ onSuccess }) {
         return payload;
     }
 
+    // send payload to backend for KWIC index building / growing
     async function submitWebpages(pages) {
         const endpoint = `${API_BASE_URL}/api/kwic/add`;
 
@@ -112,6 +123,7 @@ function AddWebPages({ onSuccess }) {
         return result;
     }
 
+    // prepare user input for submission
     async function handleSubmit(event) {
         event.preventDefault();
 

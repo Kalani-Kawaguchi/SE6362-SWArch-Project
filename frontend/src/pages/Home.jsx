@@ -1,9 +1,9 @@
 /*
     SE 6362.001
-    Course Project: KWIC Index System
-    Team Members: Jonathan Loper, Kalani Kawaguchi, Zhi Li, Mitchell Vu
+    Course Project: Cyberminer Search Engine
+    Team Members: Jonathan Loper (Leader), Kalani Kawaguchi, Zhi Li, Mitchell Vu
     File Name: Home.jsx
-    Description: React component for home page
+    Description: React component for home page, where team profile and documentation can be found
  */
 
 import ProjPlan from "../documents/PreliminaryProjectPlan.pdf";

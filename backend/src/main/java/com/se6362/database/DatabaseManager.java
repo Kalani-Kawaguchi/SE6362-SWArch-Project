@@ -1,3 +1,12 @@
+/*
+    SE 6362.001
+    Course Project: Cyberminer Search Engine
+    Team Members: Jonathan Loper (Leader), Kalani Kawaguchi, Zhi Li, Mitchell Vu
+    File Name: DatabaseManager.java
+    Description: Maintains connection to SQL database and
+                provides a set of standard queries and that may be performed
+ */
+
 package com.se6362.database;
 
 import java.sql.PreparedStatement;
@@ -20,6 +29,7 @@ import com.se6362.web.*;
 @Repository
 public class DatabaseManager
 {
+    // maps sql row to WebPage object
     private static final RowMapper<WebPage> PAGE_MAPPER = (row, rowNo) -> new WebPage(row.getString("Title"),
             row.getString("Url"), row.getString("Description"), row.getInt("sponsorship_level"));
 
@@ -30,6 +40,7 @@ public class DatabaseManager
         this.database = database;
     }
 
+    // adds new webpages to KWIC index
     @Transactional
     public void addWebpages(PageList webpages, PageList indexEntries)
     {
@@ -37,6 +48,7 @@ public class DatabaseManager
         this.insertIndexEntries(indexEntries);
     }
 
+    // deletes webpages with matching URLS from KWIC index
     @Transactional
     public void deleteWebpages(List<String> urls)
     {
@@ -58,6 +70,7 @@ public class DatabaseManager
         });
     }
 
+    // adds a sponsorship to a WebPage stored in the database
     @Transactional
     public void addSponsorship(WebPage page, int level)
     {
@@ -65,6 +78,8 @@ public class DatabaseManager
         database.update(sql, level, page.getUrl());
     }
 
+    // increments the number of times that a webpage has been accesses (i.e.
+    // clicked) by any user
     @Transactional
     public void incrementAccessFrequency(WebPage page)
     {
@@ -72,11 +87,14 @@ public class DatabaseManager
         database.update(sql, page.getUrl());
     }
 
+    // returns the results of a user search
     @Transactional(readOnly = true)
     public PageList getSearchResults(QueryNode rootNode, PageRankStrategy sortStrategy, boolean isCaseSensitive)
     {
         PageList pageList = new PageList();
 
+        // use an SQL generator to convert a parsed search query tree into an SQL
+        // statement
         SearchSqlGenerator sqlGenerator = new SearchSqlGenerator(isCaseSensitive);
         String sql = sqlGenerator.getSearchSQL(rootNode, sortStrategy);
 
@@ -91,6 +109,7 @@ public class DatabaseManager
         return pageList;
     }
 
+    // returns a list of URLs for all webpages stored in the database
     public List<String> getAllUrls()
     {
         return database.query(
@@ -98,6 +117,8 @@ public class DatabaseManager
                 (row, number) -> row.getString("url"));
     }
 
+    // get the unique IDs, paired with the URLs, for every page sortored in the
+    // databases
     private Map<String, Integer> getPageIds()
     {
         String sql = "SELECT id, url FROM WEB_DATA";
@@ -115,6 +136,7 @@ public class DatabaseManager
         });
     }
 
+    // returns all keywords that being with a specific string
     @Transactional(readOnly = true)
     public List<String> getKeywordsStartingWith(String prefix, boolean caseSensitive)
     {
@@ -123,17 +145,17 @@ public class DatabaseManager
                 .replace("%", "!%")
                 .replace("_", "!_") + "%";
 
+        // Avoid wrapping 'keyword' in functions so MySQL can use the B-Tree index
         String comparison = caseSensitive
-                ? "BINARY keyword LIKE BINARY ? ESCAPE '!'"
-                : "LOWER(keyword) LIKE LOWER(?) ESCAPE '!'";
+                ? "keyword COLLATE utf8mb4_bin LIKE ? ESCAPE '!'"
+                : "keyword LIKE ? ESCAPE '!'";
 
-        return database.query(
-                "SELECT DISTINCT BINARY keyword AS keyword "
-                        + "FROM KWIC_INDEX WHERE " + comparison,
-                (row, number) -> row.getString("keyword"),
-                pattern);
+        String sql = "SELECT DISTINCT keyword FROM KWIC_INDEX WHERE " + comparison + " LIMIT 50";
+
+        return database.query(sql, (row, number) -> row.getString("keyword"), pattern);
     }
 
+    // returns keywords that the user may have spelled incorrectly in their search.
     @Transactional(readOnly = true)
     public List<String> getTypoCandidates(int length, int allowedErrors)
     {
@@ -146,6 +168,7 @@ public class DatabaseManager
                 length + allowedErrors);
     }
 
+    // inserts webpages into the database
     private void insertWebpages(PageList pages)
     {
         String sql = "INSERT IGNORE INTO WEB_DATA (title, url, description) VALUES (?, ?, ?);";
@@ -168,6 +191,9 @@ public class DatabaseManager
         });
     }
 
+    // inserts index entries into the KWIC index
+    // NOTE: the indexed pages must have been inserted into the WEB_DATA table prior
+    // to performing this operation
     private void insertIndexEntries(PageList pages)
     {
         String sql = "INSERT IGNORE INTO KWIC_INDEX (page_id, keyword, shift_amount) VALUES (?, ?, ?)";
@@ -193,5 +219,4 @@ public class DatabaseManager
             }
         });
     }
-
 }

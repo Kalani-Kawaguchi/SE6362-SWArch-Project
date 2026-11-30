@@ -1,3 +1,11 @@
+/*
+    SE 6362.001
+    Course Project: Cyberminer Search Engine
+    Team Members: Jonathan Loper (Leader), Kalani Kawaguchi, Zhi Li, Mitchell Vu
+    File Name: QueryParser.java
+    Description: Module to parse a query string, first into tokens, and then into a parse tree
+ */
+
 package com.se6362.search;
 
 import java.util.ArrayList;
@@ -15,11 +23,13 @@ public class QueryParser
         parseQueryString();
     }
 
+    // returns the root of the parsed query tree
     public QueryNode getParseTreeRoot()
     {
         return root;
     }
 
+    // parses the query string
     private void parseQueryString()
     {
         if (queryString == null)
@@ -44,6 +54,7 @@ public class QueryParser
         }
     }
 
+    // parses a keyword into a keyword node
     private QueryNode parseKeyword()
     {
         if (tokenIndex >= tokens.size())
@@ -63,6 +74,8 @@ public class QueryParser
         }
     }
 
+    // pareses an entire expression, either the root expression, or a subexpression
+    // contained within parentheses
     private QueryNode parseExpression(boolean isInParentheses)
     {
         QueryNode root = parseAndExpression();
@@ -94,6 +107,7 @@ public class QueryParser
         return root;
     }
 
+    // parses an expression with multiple symbols separated by conjunction (AND)
     private QueryNode parseAndExpression()
     {
         QueryNode root = parseSymbol();
@@ -111,6 +125,8 @@ public class QueryParser
         return root;
     }
 
+    // parese a symbol, which is either an expression or a keyword, and is
+    // optionally preceeded by NOT
     private QueryNode parseSymbol()
     {
         if (tokenIndex >= tokens.size())
@@ -134,6 +150,7 @@ public class QueryParser
         }
     }
 
+    // check if a word is a keyword
     private boolean isKeyword(String keyword)
     {
         if (keyword.isEmpty() ||
@@ -155,6 +172,8 @@ public class QueryParser
         return true;
     }
 
+    // parse a query into tokens,
+    // possible tokens are words, open parentheses, and closing parentheses
     private ArrayList<String> parseTokens()
     {
         int index = 0;
@@ -199,6 +218,7 @@ public class QueryParser
         return tokens;
     }
 
+    // checks if a characeter is allowed to belong to a keyword
     private boolean isKeywordCharacter(char c)
     {
         return c != '(' && c != ')' && !Character.isWhitespace(c);

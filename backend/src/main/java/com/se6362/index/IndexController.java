@@ -1,9 +1,9 @@
 /*
     SE 6362.001
-    Course Project: KWIC Index System
-    Team Members: Jonathan Loper, Kalani Kawaguchi, Zhi Li, Mitchell Vu
-    File Name: KwicController.java
-    Description: REST controller mapping POST requests sent from the KWIC Index Builder
+    Course Project: Cyberminer Search Engine
+    Team Members: Jonathan Loper (Leader), Kalani Kawaguchi, Zhi Li, Mitchell Vu
+    File Name: IndexController.java
+    Description: REST controller for index creation, updating, and deletion APIs
  */
 
 package com.se6362.index;
@@ -65,6 +65,7 @@ public class IndexController
         return "successful";
     }
 
+    // adds a sponsorship to a given webpage
     @PostMapping(value = "/sponsor", consumes = MediaType.APPLICATION_JSON_VALUE)
     public String sponsorWebpages(@RequestBody List<Map<String, Object>> payload) throws IOException
     {
@@ -95,6 +96,8 @@ public class IndexController
         return "Successful";
     }
 
+    // returns a list of web links along with the status (either working, broken, or
+    // unknown)
     @PostMapping("/scan")
     public List<LinkResult> getBrokenLinks()
     {
@@ -119,7 +122,7 @@ public class IndexController
         }
     }
 
-    // Delete current user generated KWIC index
+    // deletes all webpages with matching urls, along with their KWIC index entries
     @DeleteMapping(value = "/delete", consumes = MediaType.APPLICATION_JSON_VALUE)
     public synchronized String deleteWebpage(@RequestBody List<String> urlsToDelete) throws IOException
     {

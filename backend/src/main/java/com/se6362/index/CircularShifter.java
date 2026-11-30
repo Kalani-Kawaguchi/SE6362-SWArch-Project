@@ -1,9 +1,9 @@
 /*
     SE 6362.001
-    Course Project: KWIC Index System
-    Team Members: Jonathan Loper, Kalani Kawaguchi, Zhi Li, Mitchell Vu
-    File Name: CircularShift.java
-    Description: Module to circular shift all lines in a LineList object
+    Course Project: Cyberminer Search Engine
+    Team Members: Jonathan Loper (Leader), Kalani Kawaguchi, Zhi Li, Mitchell Vu
+    File Name: CircularShifter.java
+    Description: Module to generate all circular shifts of a webpage descriptor's text
  */
 
 package com.se6362.index;
@@ -19,7 +19,8 @@ public class CircularShifter implements KwicProcessingStep
         this.inputPages = pages;
     }
 
-    // Takes a LineList objects and stores all circular shifts of every line
+    // returns a PageList object containing all circular shifts of the Input
+    // PageList object
     @Override
     public PageList getOutput()
     {

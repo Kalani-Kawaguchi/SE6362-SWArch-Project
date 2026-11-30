@@ -1,3 +1,11 @@
+/*
+    SE 6362.001
+    Course Project: Cyberminer Search Engine
+    Team Members: Jonathan Loper (Leader), Kalani Kawaguchi, Zhi Li, Mitchell Vu
+    File Name: WebUrl.java
+    Description: module with stores a string representing a web URL
+ */
+
 package com.se6362.web;
 
 import java.net.URI;
@@ -17,6 +25,7 @@ public class WebUrl
         this.url = url;
     }
 
+    // checks if the urls has a valid syntax, with an http or https protocol
     public static boolean isValidWebPageUrl(String urlString)
     {
         if (urlString.isBlank())
@@ -36,6 +45,7 @@ public class WebUrl
         }
     }
 
+    // returns the string containing the url
     public String toString()
     {
         return url;

@@ -1,9 +1,9 @@
 /*
     SE 6362.001
-    Course Project: KWIC Index System
-    Team Members: Jonathan Loper, Kalani Kawaguchi, Zhi Li, Mitchell Vu
+    Course Project: Cyberminer Search Engine
+    Team Members: Jonathan Loper (Leader), Kalani Kawaguchi, Zhi Li, Mitchell Vu
     File Name: SearchResult.jsx
-    Description: Generic react component for displaying a single result from the search engine
+    Description: React component for displaying the result of a search
  */
 
 import "../styles/styles.css";
@@ -19,6 +19,7 @@ export default function SearchResult({
     description,
     children
 }) {
+    // when a link is clicked, update the page's access frequency before nativating to the webpage
     const handleClick = async () => {
         const element = {
             title: title,

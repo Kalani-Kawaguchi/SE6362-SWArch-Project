@@ -1,9 +1,9 @@
 /*
     SE 6362.001
-    Course Project: KWIC Index System
-    Team Members: Jonathan Loper, Kalani Kawaguchi, Zhi Li, Mitchell Vu
-    File Name: SearchController.java
-    Description: REST controller mapping POST requests sent from search engine
+    Course Project: Cyberminer Search Engine
+    Team Members: Jonathan Loper (Leader), Kalani Kawaguchi, Zhi Li, Mitchell Vu
+    File Name: SearchCnotroller.java
+    Description: REST controller for mapping http request from frontend
  */
 
 package com.se6362.search;
@@ -31,7 +31,6 @@ import com.se6362.database.DatabaseManager;
 import com.se6362.index.JsonReader;
 import com.se6362.web.PageList;
 import com.se6362.web.WebPage;
-import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.springframework.web.bind.annotation.CrossOrigin;
@@ -52,6 +51,7 @@ public class SearchController
         this.objectMapper = new ObjectMapper();
     }
 
+    // returns search results to users as a Json array of webpage data
     @GetMapping(produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<?> getSearchResults(
             @RequestParam String query,
@@ -103,6 +103,8 @@ public class SearchController
         }
     }
 
+    // returns autocomplete suggestions for the words that the user is currently
+    // typing
     @GetMapping("/suggestions")
     public List<String> getSuggestions(@RequestParam String term,
             @RequestParam(defaultValue = "false") boolean isCaseSensitive)
@@ -160,6 +162,7 @@ public class SearchController
         return suggestions;
     }
 
+    // check if a word fits the parameters for an autocomplete suggestion
     private boolean isSuggestionWord(String word)
     {
         return word != null
@@ -171,11 +174,15 @@ public class SearchController
                         || character == ')');
     }
 
+    // normalize autocomplete suggestion to lower case if the search is not case
+    // sensitive
     private String normalizeSuggestion(String word, boolean caseSensitive)
     {
         return caseSensitive ? word : word.toLowerCase(Locale.ROOT);
     }
 
+    // calculates the Damerau–Levenshtein distance (edit distance) between two
+    // strings
     private int typoDistance(String first, String second)
     {
         int[][] costs = new int[first.length() + 1][second.length() + 1];
@@ -211,6 +218,7 @@ public class SearchController
         return costs[first.length()][second.length()];
     }
 
+    // updates the access frequency of a webpage when a user clicks on a link
     @PostMapping(consumes = MediaType.APPLICATION_JSON_VALUE)
     public String updatePageAccessFrequency(@RequestBody Map<String, Object> payload) throws IOException
     {

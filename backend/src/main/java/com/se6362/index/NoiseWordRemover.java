@@ -1,3 +1,11 @@
+/*
+    SE 6362.001
+    Course Project: Cyberminer Search Engine
+    Team Members: Jonathan Loper (Leader), Kalani Kawaguchi, Zhi Li, Mitchell Vu
+    File Name: NoiseWordRemover.java
+    Description: KWIC processing step to remove index enteries where descriptor begins with a noise word
+ */
+
 package com.se6362.index;
 
 import java.util.Set;
@@ -8,6 +16,7 @@ public class NoiseWordRemover implements KwicProcessingStep
 {
     private PageList inputPages;
 
+    // set of noise words to remove
     private static final Set<String> NOISE_WORDS = Set.of(
             "a", "about", "above", "after", "again", "against", "all", "am",
             "an", "and", "any", "are", "aren't", "as", "at",
@@ -48,6 +57,7 @@ public class NoiseWordRemover implements KwicProcessingStep
         this.inputPages = pages;
     }
 
+    // returns the list of webpages filtered from those that begin with noise words
     @Override
     public PageList getOutput()
     {
@@ -63,6 +73,7 @@ public class NoiseWordRemover implements KwicProcessingStep
         return outputPages;
     }
 
+    // checks if a string is a noise word
     public boolean isNoiseWord(String word)
     {
         return NOISE_WORDS.contains(word.toLowerCase());

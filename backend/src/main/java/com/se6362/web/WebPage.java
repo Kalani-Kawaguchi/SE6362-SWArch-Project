@@ -1,3 +1,13 @@
+/*
+    SE 6362.001
+    Course Project: Cyberminer Search Engine
+    Team Members: Jonathan Loper (Leader), Kalani Kawaguchi, Zhi Li, Mitchell Vu
+    File Name: WebPage.java
+    Description: module which stores metadata for a webpage (title, url, and descriptor).
+                WebPage objects can either represent actual webpages on the web or
+                index entries stored in the KWIC index.
+ */
+
 package com.se6362.web;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -36,21 +46,26 @@ public class WebPage implements Comparable<WebPage>
         this.sponsorshipLevel = 0;
     }
 
+    // returns the title of the webpage
     public String getTitle()
     {
         return title;
     }
 
+    // returns the url of the webpage
     public String getUrl()
     {
         return url.toString();
     }
 
+    // returns the text describing the webpage (for KWIC index entries, this may be
+    // shifted text)
     public Descriptor getDescriptor()
     {
         return descriptor;
     }
 
+    // returns positive if >, negative if <, or zero if =
     @Override
     public int compareTo(WebPage other)
     {
@@ -65,6 +80,7 @@ public class WebPage implements Comparable<WebPage>
         }
     }
 
+    // returns object serialized as a Json node
     public JsonNode toJsonNode()
     {
         ObjectNode json = MAPPER.createObjectNode();

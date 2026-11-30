@@ -1,3 +1,11 @@
+/*
+    SE 6362.001
+    Course Project: Cyberminer Search Engine
+    Team Members: Jonathan Loper (Leader), Kalani Kawaguchi, Zhi Li, Mitchell Vu
+    File Name: SqlGeneratorTests.java
+    Description: unit tests for the sql generator portion of the search package
+ */
+
 package com.se6362;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;

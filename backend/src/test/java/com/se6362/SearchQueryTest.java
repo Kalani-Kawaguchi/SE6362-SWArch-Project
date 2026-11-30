@@ -1,3 +1,11 @@
+/*
+    SE 6362.001
+    Course Project: Cyberminer Search Engine
+    Team Members: Jonathan Loper (Leader), Kalani Kawaguchi, Zhi Li, Mitchell Vu
+    File Name: SearchQueryTest.java
+    Description: unit tests for the query parser class
+ */
+
 package com.se6362;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
