@@ -157,15 +157,37 @@ public class DatabaseManager
 
     // returns keywords that the user may have spelled incorrectly in their search.
     @Transactional(readOnly = true)
-    public List<String> getTypoCandidates(int length, int allowedErrors)
+    public List<String> getTypoCandidates(String searchTerm, int allowedErrors)
     {
+        if (searchTerm == null || searchTerm.isBlank())
+        {
+            return List.of();
+        }
+
+        int length = searchTerm.length();
+        int minLength = Math.max(2, length - allowedErrors);
+        int maxLength = length + allowedErrors;
+
+        String sql = """
+                SELECT keyword
+                FROM (
+                    SELECT DISTINCT BINARY keyword AS keyword,
+                           MATCH(keyword) AGAINST(? IN NATURAL LANGUAGE MODE) AS relevance
+                    FROM KWIC_INDEX
+                    WHERE MATCH(keyword) AGAINST(? IN NATURAL LANGUAGE MODE)
+                      AND CHAR_LENGTH(keyword) BETWEEN ? AND ?
+                ) AS candidates
+                ORDER BY relevance DESC
+                LIMIT 100
+                """;
+
         return database.query(
-                "SELECT DISTINCT BINARY keyword AS keyword "
-                        + "FROM KWIC_INDEX "
-                        + "WHERE CHAR_LENGTH(keyword) BETWEEN ? and ?",
+                sql,
                 (row, number) -> row.getString("keyword"),
-                Math.max(2, length - allowedErrors),
-                length + allowedErrors);
+                searchTerm,
+                searchTerm,
+                minLength,
+                maxLength);
     }
 
     // inserts webpages into the database

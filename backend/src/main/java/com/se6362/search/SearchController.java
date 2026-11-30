@@ -141,7 +141,7 @@ public class SearchController
         int allowedErrors = term.length() >= 5 ? 2 : 1;
 
         List<String> corrections = database
-                .getTypoCandidates(term.length(), allowedErrors)
+                .getTypoCandidates(term, allowedErrors)
                 .stream()
                 .filter(this::isSuggestionWord)
                 .filter(word -> !suggestions.contains(word))
