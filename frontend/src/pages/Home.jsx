@@ -69,7 +69,7 @@ export default function Home() {
                 <a className="documentation-link" href={Phase1ProjectDeliverable} target="_blank" rel="noreferrer">
                     <span className="document-icon" aria-hidden="true">↗</span>
                     <span className="document-text">
-                        <strong>Project Phase 1 Deliverable</strong>
+                        <strong>Project Phase 1 Final Deliverable</strong>
                         <span>View our documentation for project phase 1</span>
                     </span>
                     <span className="document-arrow" aria-hidden="true">→</span>
@@ -85,7 +85,7 @@ export default function Home() {
                 <a className="documentation-link" href={Phase2Presentation} target="_blank" rel="noreferrer">
                     <span className="document-icon" aria-hidden="true">↗</span>
                     <span className="document-text">
-                        <strong>Project Phase 2 Presentation</strong>
+                        <strong>Project Phase 2 Final Presentation</strong>
                         <span>View our slides for project phase 2 presentation</span>
                     </span>
                     <span className="document-arrow" aria-hidden="true">→</span>
@@ -93,7 +93,7 @@ export default function Home() {
                 <a className="documentation-link" href={Phase2ProjectDeliverable} target="_blank" rel="noreferrer">
                     <span className="document-icon" aria-hidden="true">↗</span>
                     <span className="document-text">
-                        <strong>Project Phase 2 Deliverable</strong>
+                        <strong>Project Phase 2 Final Deliverable</strong>
                         <span>View our documentation for project phase 2</span>
                     </span>
                     <span className="document-arrow" aria-hidden="true">→</span>

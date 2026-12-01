@@ -110,16 +110,16 @@ export default function App() {
             Project Phase 1 Interim Presentation ↗
           </a>
           <a href={Phase1ProjectDeliverable}>
-            Project Phase 1 Deliverable ↗
+            Project Phase 1 Final Deliverable ↗
           </a>
           <a href={Phase2InterimReport}>
             Project Phase 2 Interim Report ↗
           </a>
           <a href={Phase2Presentation}>
-            Project Phase 2 Presentation ↗
+            Project Phase 2 Final Presentation ↗
           </a>
           <a href={Phase2ProjectDeliverable}>
-            Project Phase 2 Deliverable ↗
+            Project Phase 2 Final Deliverable ↗
           </a>
         </div>
 
