@@ -12,8 +12,13 @@ import Admin from "./pages/AdminView/AdminView.jsx";
 import Search from "./pages/UserView/UserView.jsx";
 import AddWebPages from "./pages/WebpageAdder/AddWebPages.jsx";
 import { useEffect, useState } from "react";
-import ProjPlan from "./documents/PreliminaryProjectPlan.pdf";
-import ProjDev1 from "./documents/SoftwareArchitectureProject1.pdf";
+import Phase1Presentation from "./documents/Phase1Presentation.pdf";
+import Phase1ProjectDeliverable from "./documents/Phase1ProjectDeliverable.pdf";
+import Phase2InterimReport from "./documents/Phase2InterimReport.pdf";
+import Phase2Presentation from "./documents/Phase2Presentation.pdf";
+import Phase2ProjectDeliverable from "./documents/Phase2ProjectDeliverable.pdf";
+import PreliminaryProjectPlan from "./documents/PreliminaryProjectPlan.pdf";
+import "./styles/styles.css";
 
 const API_BASE_URL = process.env.API_BASE_URL;
 
@@ -97,12 +102,24 @@ export default function App() {
             Kalani Kawaguchi · Zhi Li · Jonathan Loper · Mitchell Vu
           </p>
         </div>
-        <div>
-          <a href={ProjPlan}>
-            Preliminary project plan ↗
+        <div className="footer-document-links">
+          <a href={PreliminaryProjectPlan}>
+            Preliminary Project Plan ↗
           </a>
-          <a href={ProjDev1}>
-            Project phase 1 deliverable ↗
+          <a href={Phase1Presentation}>
+            Project Phase 1 Interim Presentation ↗
+          </a>
+          <a href={Phase1ProjectDeliverable}>
+            Project Phase 1 Deliverable ↗
+          </a>
+          <a href={Phase2InterimReport}>
+            Project Phase 2 Interim Report ↗
+          </a>
+          <a href={Phase2Presentation}>
+            Project Phase 2 Presentation ↗
+          </a>
+          <a href={Phase2ProjectDeliverable}>
+            Project Phase 2 Deliverable ↗
           </a>
         </div>
 
