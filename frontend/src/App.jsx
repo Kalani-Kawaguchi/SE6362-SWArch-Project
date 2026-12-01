@@ -70,8 +70,8 @@ export default function App() {
 
           <nav>
             <NavLink to="/">Home</NavLink>
-            <NavLink to="/search">User View</NavLink>
-            <NavLink to="/kwic">Admin View</NavLink>
+            <NavLink to="/user">User View</NavLink>
+            <NavLink to="/admin">Admin View</NavLink>
 
           </nav>
 
@@ -86,8 +86,8 @@ export default function App() {
 
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/kwic" element={<Admin />} />
-          <Route path="/search" element={<Search />} />
+          <Route path="/admin" element={<Admin />} />
+          <Route path="/user" element={<Search />} />
         </Routes>
       </HashRouter>
 
